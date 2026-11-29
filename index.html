@@ -1467,6 +1467,99 @@
     }
 
     /* =======================================================
+       DICAS DE VESTIMENTA & CLIMA ESPERADO (09/01)
+       ======================================================= */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 580px) {
+      .tips-grid { grid-template-columns: 1fr; }
+    }
+
+    .tip-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 20px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 253, 248, 0.90);
+      border: 1px solid rgba(122, 146, 117, 0.22);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .tip-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-border);
+    }
+
+    @media (max-width: 580px) {
+      .tip-tile {
+        flex-direction: row;
+        text-align: left;
+        padding: 15px 16px;
+        gap: 14px;
+      }
+    }
+
+    .tip-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--sage-tint);
+      border: 1px solid rgba(110, 138, 104, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sage-deep);
+      flex-shrink: 0;
+    }
+
+    .tip-icon.gold {
+      background: rgba(189, 155, 94, 0.14);
+      border-color: rgba(189, 155, 94, 0.32);
+      color: #8F6F36;
+    }
+
+    .tip-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .tip-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    .weather-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(189, 155, 94, 0.13);
+      border: 1px solid rgba(189, 155, 94, 0.30);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #856630;
+    }
+
+    .weather-badge svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* =======================================================
        DIVISOR E RODAPE
        ======================================================= */
     .divider {
@@ -2549,6 +2642,139 @@
       </div>
 
       <p class="gift-note">Fique totalmente à vontade — o que mais importa é celebrarmos juntos.</p>
+    </section>
+
+    <div class="card-gap"></div>
+
+    <!-- ==================== DICAS DE VESTIMENTA ==================== -->
+    <section class="card reveal" id="vestimenta">
+      <div class="section-header">
+        <div class="section-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 4a3 3 0 0 1-6 0L4 6.5 6.2 11 8 10v10h8V10l1.8 1L20 6.5 15 4z" />
+          </svg>
+        </div>
+        <h2 class="section-title">Dicas de Vestimenta</h2>
+        <p class="section-subtitle">
+          Queremos que toda a família — especialmente os pequenos — aproveite a tarde com total conforto e liberdade de movimento.
+        </p>
+      </div>
+
+      <div class="tips-grid">
+        <div class="tip-tile">
+          <div class="tip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 4a3 3 0 0 1-6 0L4 6.5 6.2 11 8 10v10h8V10l1.8 1L20 6.5 15 4z" />
+            </svg>
+          </div>
+          <div>
+            <div class="gift-label">Para Todos</div>
+            <div class="gift-value">Roupas leves</div>
+            <div class="tip-sub">Tecidos frescos e confortáveis para uma tarde de verão à vontade.</div>
+          </div>
+        </div>
+
+        <div class="tip-tile">
+          <div class="tip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3h5v9.5a3.5 3.5 0 0 0 1.4 2.8l2.1 1.6a2.4 2.4 0 0 1-1.4 4.3H9.8A3.8 3.8 0 0 1 6 17.4V5a2 2 0 0 1 2-2z" />
+              <path d="M8 7h5" />
+            </svg>
+          </div>
+          <div>
+            <div class="gift-label">Para as Crianças</div>
+            <div class="gift-value">Meias antiderrapantes</div>
+            <div class="tip-sub">Recomendamos trazer um par para que os pequenos circulem com mais segurança.</div>
+          </div>
+        </div>
+
+        <div class="tip-tile">
+          <div class="tip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 7h12l1.2 12.2A2 2 0 0 1 17.2 21H6.8a2 2 0 0 1-2-1.8L6 7z" />
+              <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+            </svg>
+          </div>
+          <div>
+            <div class="gift-label">Dica Extra</div>
+            <div class="gift-value">Troca de roupa</div>
+            <div class="tip-sub">Para quem vem com crianças, vale trazer uma muda extra leve na bolsa.</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="gift-note">Conforto em primeiro lugar para curtirmos juntos cada instante dessa tarde.</p>
+    </section>
+
+    <div class="card-gap"></div>
+
+    <!-- ==================== CLIMA ESPERADO PARA 09/01 ==================== -->
+    <section class="card reveal" id="clima">
+      <div class="section-header">
+        <div class="section-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </div>
+        <h2 class="section-title">Clima Esperado para 09/01</h2>
+        <p class="section-subtitle">
+          Como ainda falta um tempinho para a festa, preparamos uma estimativa com base no histórico dos últimos anos em São Paulo para o período das 13h às 17h.
+        </p>
+        <div class="weather-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18" />
+            <path d="M7 14l4-4 3 3 5-6" />
+          </svg>
+          Análise preditiva · Histórico de Janeiro (SP)
+        </div>
+      </div>
+
+      <div class="tips-grid">
+        <div class="tip-tile">
+          <div class="tip-icon gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0z" />
+              <line x1="12" y1="9" x2="12" y2="15" />
+            </svg>
+          </div>
+          <div>
+            <div class="gift-label">Temperatura Média</div>
+            <div class="gift-value">20°C a 28°C</div>
+            <div class="tip-sub">Tarde típica de verão, quente e levemente abafada.</div>
+          </div>
+        </div>
+
+        <div class="tip-tile">
+          <div class="tip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 15.5A4.5 4.5 0 0 0 16 6.7a6 6 0 0 0-11.5 1.8A4 4 0 0 0 6 16h11.5z" />
+              <path d="M8 19v2M12 19v2M16 19v2" />
+            </svg>
+          </div>
+          <div>
+            <div class="gift-label">Chance de Chuva</div>
+            <div class="gift-value">Moderada a Alta (~65%)</div>
+            <div class="tip-sub">Possibilidade de pancadas rápidas de verão no fim da tarde.</div>
+          </div>
+        </div>
+
+        <div class="tip-tile">
+          <div class="tip-icon gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a7 7 0 0 0-7 7h14a7 7 0 0 0-7-7z" />
+              <path d="M12 10v8a2 2 0 0 1-4 0" />
+            </svg>
+          </div>
+          <div>
+            <div class="gift-label">Recomendação</div>
+            <div class="gift-value">Guarda-chuva compacto</div>
+            <div class="tip-sub">O espaço é coberto, mas vale se prevenir para o trajeto de volta.</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="gift-note">Previsão baseada na média histórica dos últimos anos — a confirmação exata sai na semana da festa.</p>
     </section>
 
     <div class="card-gap"></div>
