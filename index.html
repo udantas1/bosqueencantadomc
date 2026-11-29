@@ -3183,6 +3183,8 @@
         return;
       }
 
+      showGateState('loading');
+
       try {
         let data = null;
         if (window.__MC_EARLY_CHECK__) {
@@ -3193,16 +3195,20 @@
           data = await window.__MC_QUERY_GAS__({ action: 'check', c: inviteCode }, 10000);
         }
 
-        const statusNorm = data ? String(data.status || '').trim().toUpperCase() : '';
-        if (statusNorm === 'CANCELADO' || (data && data.valid === false && statusNorm !== 'ATIVO')) {
+        if (!data) {
+          showGateState('offline');
+          return;
+        }
+
+        const statusNorm = String(data.status || '').trim().toUpperCase();
+        if (statusNorm === 'CANCELADO' || (data.valid === false && statusNorm !== 'ATIVO')) {
           showGateState('closed');
           return;
         }
 
-        unlockInvite((data && data.nome) ? String(data.nome) : '');
+        unlockInvite(data.nome ? String(data.nome) : '');
       } catch (err) {
-        // Sem bloqueio por falha de rede: abre o convite normalmente
-        unlockInvite('');
+        showGateState('offline');
       }
     }
 
