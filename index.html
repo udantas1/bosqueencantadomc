@@ -82,7 +82,16 @@
         });
       };
 
-      if (!code || !window.__MC_APPS_SCRIPT_URL__.startsWith('https://')) return;
+      var lockKey = 'mc_bosque_closed_' + (code ? code.toLowerCase() : 'default');
+      var isLocalLocked = false;
+      try {
+        if (code && localStorage.getItem(lockKey) === '1') {
+          isLocalLocked = true;
+        }
+      } catch (e) {}
+      window.__MC_LOCAL_LOCKED__ = isLocalLocked;
+
+      if (!code || isLocalLocked || !window.__MC_APPS_SCRIPT_URL__.startsWith('https://')) return;
       window.__MC_EARLY_CHECK__ = window.__MC_QUERY_GAS__({ action: 'check', c: code }, 10000).catch(function () {
         return null;
       });
@@ -3163,10 +3172,44 @@
       }
     }
 
-    function unlockInvite(guestName) {
+    function isLocallyClosed() {
+      if (!inviteCode) return false;
+      if (window.__MC_LOCAL_LOCKED__) return true;
       try {
-        localStorage.removeItem(localLockKey);
+        return localStorage.getItem(localLockKey) === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function markLocallyClosed(guestName) {
+      if (!inviteCode) return;
+      window.__MC_LOCAL_LOCKED__ = true;
+      try {
+        localStorage.setItem(localLockKey, '1');
+        if (guestName) {
+          localStorage.setItem(localLockKey + '_name', String(guestName));
+        }
       } catch (e) {}
+    }
+
+    function getClosedMessage() {
+      let savedName = '';
+      try {
+        savedName = localStorage.getItem(localLockKey + '_name') || '';
+      } catch (e) {}
+      const prefix = savedName ? savedName + ', agradecemos' : 'Agradecemos';
+      return (
+        prefix +
+        ' por nos avisar com carinho! Sua retirada de confirmação foi registrada, o nome foi removido da lista oficial e este convite foi encerrado permanentemente.'
+      );
+    }
+
+    function unlockInvite(guestName) {
+      if (isLocallyClosed()) {
+        showGateState('closed', getClosedMessage());
+        return;
+      }
 
       if (guestName && cancelName && !cancelName.value.trim()) {
         cancelName.value = guestName;
@@ -3178,6 +3221,11 @@
     }
 
     async function verifyInviteAccess() {
+      if (isLocallyClosed()) {
+        showGateState('closed', getClosedMessage());
+        return;
+      }
+
       if (!inviteCode || !isScriptConfigured) {
         unlockInvite('');
         return;
@@ -3195,12 +3243,17 @@
 
         const statusNorm = data ? String(data.status || '').trim().toUpperCase() : '';
         if (statusNorm === 'CANCELADO') {
-          showGateState('closed');
+          markLocallyClosed(data && data.nome ? data.nome : '');
+          showGateState('closed', getClosedMessage());
           return;
         }
 
         unlockInvite((data && data.nome) ? String(data.nome) : '');
       } catch (err) {
+        if (isLocallyClosed()) {
+          showGateState('closed', getClosedMessage());
+          return;
+        }
         unlockInvite('');
       }
     }
@@ -3321,6 +3374,7 @@
         };
 
         try {
+          markLocallyClosed(payload.name);
           try {
             localStorage.setItem('mc_bosque_cancel_last', JSON.stringify({
               code: payload.code,
@@ -3339,10 +3393,7 @@
           }
 
           window.scrollTo(0, 0);
-          showGateState(
-            'closed',
-            'Sua retirada de confirmação foi registrada e seu nome será removido da lista oficial. Agradecemos por nos avisar. Este convite foi encerrado e não poderá ser aberto novamente.'
-          );
+          showGateState('closed', getClosedMessage());
         } catch (err) {
           btnConfirmCancel.disabled = false;
           btnConfirmCancelText.textContent = 'Retirar presença';
